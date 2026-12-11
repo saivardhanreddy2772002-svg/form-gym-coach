@@ -9,7 +9,8 @@
 <meta name="theme-color" content="#0b1010">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>FORM — Personal Fitness Coach</title>
-<style>\n
+<style>
+
 /* FORM 2.0 PROGRESS ANALYTICS */
 .progress-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
 .progress-kpi{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
@@ -218,7 +219,8 @@
 </div>
 <div class="progress-footnote" style="margin:12px 0">Calorie estimates use standard MET-based approximations and assumed activity intensity. They are not exact measurements and may differ from a watch. FORM does not currently receive Pixel Watch heart-rate or calorie data. Body-weight changes are shown separately because daily fluctuations are normal.</div>
 
-\n   <div style="margin-top:15px"><button class="btn secondary" onclick="exportData()">Export my data (JSON)</button> <button class="btn ghost" onclick="clearLogs()">Clear workout logs</button></div>
+
+   <div style="margin-top:15px"><button class="btn secondary" onclick="exportData()">Export my data (JSON)</button> <button class="btn ghost" onclick="clearLogs()">Clear workout logs</button></div>
   </section>
 
   <section class="view" id="nutrition">
@@ -689,6 +691,7 @@ function setupVideoCycles(root){
  window.FORMguidedFinish=function(){const p=program.find(x=>x.id===window.__FORMflowId);oldFinish.apply(this,arguments);};
  window.addEventListener('resize',()=>{if(document.getElementById('progress')?.classList.contains('active'))window.renderProgress();});
 })();
-\nrenderHome();renderWorkouts();renderProgress();renderLibrary();
+
+renderHome();renderWorkouts();renderProgress();renderLibrary();
 </script>
 </body></html>
