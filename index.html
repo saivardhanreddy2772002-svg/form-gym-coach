@@ -138,7 +138,7 @@
   <button data-view="workouts">▦ &nbsp; My workouts</button>
   <button data-view="coach">✳ &nbsp; FORM coach</button>
   <button data-view="progress">⌁ &nbsp; Progress</button>
-  <button data-view="nutrition">◉ &nbsp; Nutrition</button>
+  
   <div class="navlabel">REFERENCE</div>
   <button data-view="library">▤ &nbsp; Exercise library</button>
   <button data-view="settings">⚙ &nbsp; Settings & safety</button>
@@ -223,15 +223,7 @@
    <div style="margin-top:15px"><button class="btn secondary" onclick="exportData()">Export my data (JSON)</button> <button class="btn ghost" onclick="clearLogs()">Clear workout logs</button></div>
   </section>
 
-  <section class="view" id="nutrition">
-   <div class="eyebrow">FUEL YOUR TRAINING</div><h1 class="title">Nutrition basics.</h1><p class="sub">Simple targets to support fat loss while preserving and building muscle. Start with consistency; exact calorie needs depend on age, sex, activity and weight trend.</p>
-   <div class="grid columns">
-    <div class="card"><div class="eyebrow">PROTEIN STARTING RANGE</div><div class="statvalue">110–150<span style="font-size:15px;color:var(--muted)"> g/day</span></div><p class="muted">A practical range based on a body weight around 68 kg. Spread protein across 3–4 meals.</p><div class="progressbar"><span style="width:75%"></span></div><p class="muted" style="font-size:11px">Use as a guide, not a medical prescription.</p></div>
-    <div class="card"><h2 style="margin-top:0">Build a balanced plate</h2><div class="dayrow"><div class="daybadge">½</div><div class="dayinfo"><strong>Vegetables</strong><small>Variety, fibre and volume.</small></div></div><div class="dayrow"><div class="daybadge">¼</div><div class="dayinfo"><strong>Protein</strong><small>Chicken, fish, eggs, tofu, dal plus complementary foods.</small></div></div><div class="dayrow"><div class="daybadge">¼</div><div class="dayinfo"><strong>Carbohydrates</strong><small>Rice, chapati, oats or potatoes; adjust portions to appetite and activity.</small></div></div></div>
-   </div>
-   <div class="card" style="margin-top:16px"><h2 style="margin-top:0">Useful habits</h2><ul class="muted"><li>Include a protein source at each main meal.</li><li>Keep vegetables and fruit in your daily routine.</li><li>A moderate calorie deficit is more sustainable than crash dieting.</li><li>Hydrate and aim for consistent sleep.</li><li>Track average body weight over several weeks, not daily fluctuations.</li></ul></div>
-   <div class="notice">No precise calorie target is set here because the app does not yet have all the information needed to estimate it responsibly. If you have a medical condition, a history of disordered eating, or specific dietary needs, get individual guidance from a qualified health professional.</div>
-  </section>
+  
 
   <section class="view" id="library">
    <div class="eyebrow">MOVEMENT REFERENCE</div><h1 class="title">Exercise library.</h1><p class="sub">Find a movement, read its setup cues and open a visual demonstration search. Machines and labels vary by gym, so match the movement pattern rather than relying only on the machine name.</p>
@@ -247,7 +239,7 @@
 </div>
 </div>
 <nav class="mobilebar">
- <button class="active" data-view="home"><span>◫</span>Home</button><button data-view="workouts"><span>▦</span>Workouts</button><button data-view="coach"><span>✳</span>Coach</button><button data-view="progress"><span>⌁</span>Track</button><button data-view="nutrition"><span>◉</span>Food</button><button data-view="library"><span>▤</span>Library</button>
+ <button class="active" data-view="home"><span>◫</span>Home</button><button data-view="workouts"><span>▦</span>Workouts</button><button data-view="coach"><span>✳</span>Coach</button><button data-view="progress"><span>⌁</span>Track</button><button data-view="library"><span>▤</span>Library</button>
 </nav>
 <script>
 const program=[
