@@ -314,7 +314,7 @@ function renderHome(){ $('weightStat').innerHTML=Number(data.weight).toFixed(1)+
 }
 function weekOf(s){let d=new Date(s+'T12:00:00');let day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return localDate(d)}
 function today(){return localDate()}
-function renderWorkouts(){ $('workoutcards').innerHTML=program.map(p=>{let doneThisWeek=data.logs.some(l=>l.id===p.id&&weekOf(l.date)===weekOf(today()));return `<div class="card workoutcard" role="button" tabindex="0" aria-label="Open ${p.name}" onclick="openSession('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSession('${p.id}')}"><div class="workouttop"><span class="tag">${p.day.toUpperCase()}</span><span class="muted">6 movements</span></div><h3>${p.name}</h3><p>${p.focus}</p><div class="progressbar"><span style="width:${doneThisWeek?100:0}%"></span></div><div class="muted" style="font-size:11px;margin-top:8px">${doneThisWeek?'Completed this week':'Not logged this week'} · approx. 50–60 min</div></div>`}).join('');}
+function renderWorkouts(){ $('workoutcards').innerHTML=program.map(p=>{let doneThisWeek=data.logs.some(l=>l.id===p.id&&weekOf(l.date)===weekOf(today()));return `<div class="card workoutcard" role="button" tabindex="0" aria-label="Open ${p.name}" onclick="openSession('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSession('${p.id}')}"><div class="workouttop"><span class="tag">${p.day.toUpperCase()}</span><span class="muted">${p.items.length} movements</span></div><h3>${p.name}</h3><p>${p.focus}</p><div class="progressbar"><span style="width:${doneThisWeek?100:0}%"></span></div><div class="muted" style="font-size:11px;margin-top:8px">${doneThisWeek?'Completed this week':'Not logged this week'} · approx. 50–60 min</div></div>`}).join('');}
 
 // Exercise-specific image and demonstration catalogue.
 // Images are illustrative equipment references; your branch-specific photos replace them later.
@@ -736,6 +736,7 @@ function setupVideoCycles(root){
  window.FORMeditorRender=render;
  window.FORMeditorAdd=function(){
   const r=readRows();if(!r)return;
+  r.p.items=r.rows;
   r.p.items.push(['New exercise','2 × 8–12','60–90 sec','Target muscles','Add clear setup and movement instructions here.','Add common mistakes to avoid.','']);
   render();status('Blank exercise added. Fill in its details, then save.');
  };
@@ -765,6 +766,7 @@ function setupVideoCycles(root){
   const current=(Number(String(data.programVersion||'1.0').split('.').join(''))||10)+1;
   data.programVersion=(Math.floor(current/10))+'.'+(current%10);
   data.programConfig={schema:1,version:data.programVersion,updatedAt:new Date().toISOString(),days:program.map(p=>({id:p.id,items:p.items.map(e=>e.slice())}))};
+  data.guidedProgress=data.guidedProgress||{};Object.keys(data.guidedProgress).forEach(k=>{if(k.startsWith(r.id+'|')&&!data.guidedProgress[k]?.finished)delete data.guidedProgress[k];});
   data.programChangeLog=data.programChangeLog||[];data.programChangeLog.push({version:data.programVersion,at:new Date().toISOString(),day:r.id,exerciseCount:r.p.items.length});
   save();
   const panel=document.getElementById('sessionpanel');if(panel){panel.innerHTML='';panel.style.display='none';}
