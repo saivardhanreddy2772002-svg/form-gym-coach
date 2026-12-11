@@ -233,6 +233,17 @@
 
   <section class="view" id="settings">
    <div class="eyebrow">YOUR PROFILE & DATA</div><h1 class="title">Settings & safety.</h1><p class="sub">A few settings help the plan stay relevant. Your information is stored locally in this browser.</p>
+   <div class="card" style="margin-top:16px">
+    <div class="eyebrow">PROGRAM BUILDER · SAFE EDITING</div><h2 style="margin:4px 0">Manage your workouts</h2>
+    <p class="muted">Add exercises, remove movements you no longer want, reorder them, or change sets, reps and rest. Changes are saved on this device. Previous workout logs stay intact.</p>
+    <div class="guided-settings" style="margin:12px 0">
+     <div><label class="muted" for="programDaySelect">Workout day</label><select class="field" id="programDaySelect" onchange="FORMeditorRender()"><option value="A">Monday · Full Body A</option><option value="B">Tuesday · Full Body B</option><option value="C">Thursday · Full Body C</option><option value="D">Saturday · Full Body D</option></select></div>
+     <div><label class="muted">Current programme version</label><div class="field" id="programVersionLabel" aria-live="polite">1.0</div></div>
+    </div>
+    <div id="programEditorList"></div>
+    <div class="guided-button-row"><button class="guided-button primary" onclick="FORMeditorAdd()">＋ Add blank exercise</button><button class="guided-button" onclick="FORMeditorSave()">Save programme changes</button><button class="guided-button" onclick="FORMeditorReset()">Restore original plan</button></div>
+    <div class="guided-note" id="programEditorStatus" aria-live="polite">Edits are staged until you press Save. Reset restores the original four-day plan but does not delete workout history.</div>
+   </div>
    <div class="card" style="max-width:620px"><label class="muted" for="profileWeight">Current body weight (kg)</label><input id="profileWeight" class="field" type="number" min="30" max="250" step=".1" style="margin:7px 0 15px"><button class="btn" onclick="saveProfile()">Save profile</button><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h3>Program notes</h3><p class="muted">Four sessions per week: Monday, Tuesday, Thursday and Saturday. If your work or recovery requires a change, move sessions while keeping rest between demanding sessions. Do not try to “make up” missed workouts by doubling sessions.</p><h3>Safety</h3><p class="muted">This is general fitness education, not medical care or a substitute for an in-person technique assessment. Start lighter than you think you need. Ask gym staff to demonstrate unfamiliar equipment. Stop if you feel sharp pain, dizziness, chest pain or unusual shortness of breath; seek appropriate medical help for concerning symptoms.</p><h3>Privacy & backup</h3><p class="muted">Logs are saved in local browser storage on this device. They are not automatically synced to your watch, gym account or cloud. Use Export my data to create a backup.</p></div>
   </section>
  </main>
@@ -684,6 +695,93 @@ function setupVideoCycles(root){
  const oldFinish=window.FORMguidedFinish;
  window.FORMguidedFinish=function(){const p=program.find(x=>x.id===window.__FORMflowId);oldFinish.apply(this,arguments);};
  window.addEventListener('resize',()=>{if(document.getElementById('progress')?.classList.contains('active'))window.renderProgress();});
+})();
+
+
+/* FORM PROGRAM BUILDER · versioned configuration, validated before saving */
+(function(){
+ const VERSION_KEY='programConfigVersion';
+ const escEditor=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const slug=v=>String(v||'exercise').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,48)||'exercise';
+ const clonePlan=()=>program.map(p=>({...p,items:p.items.map(e=>[...e])}));
+ const originalPlan=clonePlan();
+ function applySavedPlan(){
+  const saved=data.programConfig;
+  if(!saved||saved.schema!==1||!Array.isArray(saved.days))return;
+  try{
+   saved.days.forEach(day=>{
+    const p=program.find(x=>x.id===day.id);
+    if(!p||!Array.isArray(day.items))return;
+    const items=day.items.filter(e=>Array.isArray(e)&&e.length>=7&&String(e[0]).trim()).map(e=>e.slice(0,7));
+    if(items.length)p.items=items;
+   });
+  }catch(err){console.warn('Saved programme configuration was invalid; defaults retained.',err);}
+ }
+ applySavedPlan();
+ function render(){
+  const id=document.getElementById('programDaySelect')?.value||'A';
+  const p=program.find(x=>x.id===id),host=document.getElementById('programEditorList');
+  if(!p||!host)return;
+  const ver=data.programVersion||'1.0';
+  const label=document.getElementById('programVersionLabel');if(label)label.textContent=ver;
+  host.innerHTML=p.items.map((e,i)=>'<div class="guided-panel" data-editor-index="'+i+'"><div class="guided-top"><strong>Exercise '+(i+1)+'</strong><div class="guided-button-row" style="margin:0"><button class="guided-button" onclick="FORMeditorMove('+i+',-1)" '+(i===0?'disabled':'')+'>↑</button><button class="guided-button" onclick="FORMeditorMove('+i+',1)" '+(i===p.items.length-1?'disabled':'')+'>↓</button><button class="guided-button" onclick="FORMeditorRemove('+i+')">Remove</button></div></div><div class="guided-settings" style="margin-top:10px"><div><label class="muted">Exercise name</label><input class="field" data-field="0" value="'+escEditor(e[0])+'" maxlength="80"></div><div><label class="muted">Sets × reps (e.g. 3 × 8–12)</label><input class="field" data-field="1" value="'+escEditor(e[1])+'" maxlength="30"></div><div><label class="muted">Rest (e.g. 90 sec)</label><input class="field" data-field="2" value="'+escEditor(e[2])+'" maxlength="30"></div><div><label class="muted">Target muscles</label><input class="field" data-field="3" value="'+escEditor(e[3])+'" maxlength="100"></div><div><label class="muted">Alternative exercise</label><input class="field" data-field="6" value="'+escEditor(e[6])+'" maxlength="80"></div></div><div style="margin-top:9px"><label class="muted">How to perform it</label><textarea class="field" data-field="4" rows="2" maxlength="700">'+escEditor(e[4])+'</textarea><label class="muted" style="display:block;margin-top:8px">Common mistakes to avoid</label><textarea class="field" data-field="5" rows="2" maxlength="500">'+escEditor(e[5])+'</textarea></div></div>').join('')||'<div class="empty">No exercises in this workout. Add a blank exercise to build it.</div>';
+ }
+ function readRows(){
+  const id=document.getElementById('programDaySelect')?.value||'A',p=program.find(x=>x.id===id),host=document.getElementById('programEditorList');
+  if(!p||!host)return null;
+  const rows=[...host.querySelectorAll('[data-editor-index]')].map(card=>{const v=n=>card.querySelector('[data-field="'+n+'"]')?.value.trim()||'';return [v(0),v(1),v(2),v(3),v(4),v(5),v(6)];});
+  return {id,p,rows};
+ }
+ function status(msg){const el=document.getElementById('programEditorStatus');if(el)el.textContent=msg;}
+ window.FORMeditorRender=render;
+ window.FORMeditorAdd=function(){
+  const r=readRows();if(!r)return;
+  r.p.items.push(['New exercise','2 × 8–12','60–90 sec','Target muscles','Add clear setup and movement instructions here.','Add common mistakes to avoid.','']);
+  render();status('Blank exercise added. Fill in its details, then save.');
+ };
+ window.FORMeditorRemove=function(index){
+  const r=readRows();if(!r)return;
+  r.p.items=r.rows;
+  if(r.p.items.length<=1){status('Keep at least one exercise in each workout.');return;}
+  r.p.items.splice(index,1);render();status('Exercise removed from the staged plan. Save to apply.');
+ };
+ window.FORMeditorMove=function(index,delta){
+  const r=readRows();if(!r)return;r.p.items=r.rows;
+  const next=index+delta;if(next<0||next>=r.rows.length)return;
+  const [item]=r.p.items.splice(index,1);r.p.items.splice(next,0,item);render();
+ };
+ window.FORMeditorSave=function(){
+  const r=readRows();if(!r)return;
+  if(!r.rows.length){status('Each workout needs at least one exercise.');return;}
+  const names=new Set();
+  for(let i=0;i<r.rows.length;i++){
+   const e=r.rows[i];
+   if(!e[0]||!e[1]||!e[2]||!e[3]||!e[4]||!e[5]){status('Please complete the exercise name, sets/reps, rest, target muscles, instructions and common mistakes for exercise '+(i+1)+'.');return;}
+   if(!/^\s*[1-6]\s*[×x]\s*\d{1,2}(?:\s*[–-]\s*\d{1,2})?\s*$/.test(e[1])){status('Sets/reps format must look like 3 × 8–12. Use 1–6 sets.');return;}
+   if(!/^\s*\d{1,3}(?:\s*[–-]\s*\d{1,3})?\s*sec\s*$/i.test(e[2])){status('Rest format must look like 90 sec or 60–90 sec.');return;}
+   const n=e[0].toLowerCase();if(names.has(n)){status('Duplicate exercise name in this workout: '+e[0]+'. Use a distinct name.');return;}names.add(n);
+  }
+  r.p.items=r.rows.map(e=>e.slice());
+  const current=(Number(String(data.programVersion||'1.0').split('.').join(''))||10)+1;
+  data.programVersion=(Math.floor(current/10))+'.'+(current%10);
+  data.programConfig={schema:1,version:data.programVersion,updatedAt:new Date().toISOString(),days:program.map(p=>({id:p.id,items:p.items.map(e=>e.slice())}))};
+  data.programChangeLog=data.programChangeLog||[];data.programChangeLog.push({version:data.programVersion,at:new Date().toISOString(),day:r.id,exerciseCount:r.p.items.length});
+  save();
+  const panel=document.getElementById('sessionpanel');if(panel){panel.innerHTML='';panel.style.display='none';}
+  renderWorkouts();renderHome();renderProgress();render();
+  status('Saved successfully as programme v'+data.programVersion+'. Existing workout history has been preserved. Open the workout again to use the updated plan.');
+ };
+ window.FORMeditorReset=function(){
+  if(!confirm('Restore the original four-day exercise plan? Your saved workout history will not be deleted.'))return;
+  program.splice(0,program.length,...clonePlan.call(null).map(x=>x));
+  // Rebuild defaults from the original source snapshot, not from edited values.
+  program.forEach((p,i)=>{p.items=originalPlan[i].items.map(e=>e.slice());});
+  delete data.programConfig;data.programVersion='1.0';data.programChangeLog=data.programChangeLog||[];data.programChangeLog.push({version:'1.0-reset',at:new Date().toISOString(),day:'all',exerciseCount:program.reduce((n,p)=>n+p.items.length,0)});
+  save();render();renderWorkouts();renderHome();status('Original programme restored. Your previous workout records remain saved.');
+ };
+ document.getElementById('programDaySelect')?.addEventListener('change',render);
+ window.FORMgetProgramVersion=()=>data.programVersion||'1.0';
+ render();
 })();
 
 renderHome();renderWorkouts();renderProgress();renderLibrary();
