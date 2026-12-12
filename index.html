@@ -237,14 +237,14 @@
     <div class="eyebrow">PROGRAM BUILDER · SAFE EDITING</div><h2 style="margin:4px 0">Manage your workouts</h2>
     <p class="muted">Add exercises, remove movements you no longer want, reorder them, or change sets, reps and rest. Changes are saved on this device. Previous workout logs stay intact.</p>
     <div class="guided-settings" style="margin:12px 0">
-     <div><label class="muted" for="programDaySelect">Workout day</label><select class="field" id="programDaySelect" onchange="FORMeditorRender()"><option value="A">Monday · Full Body A</option><option value="B">Tuesday · Full Body B</option><option value="C">Thursday · Full Body C</option><option value="D">Saturday · Full Body D</option></select></div>
+     <div><label class="muted" for="programDaySelect">Workout day</label><select class="field" id="programDaySelect" onchange="FORMeditorRender()"><option value="A">Day 1 · Chest &amp; Triceps</option><option value="B">Day 2 · Back &amp; Biceps</option><option value="C">Day 3 · Shoulders &amp; Abs</option><option value="D">Day 4 · Legs</option></select></div>
      <div><label class="muted">Current programme version</label><div class="field" id="programVersionLabel" aria-live="polite">1.0</div></div>
     </div>
     <div id="programEditorList"></div>
     <div class="guided-button-row"><button class="guided-button primary" onclick="FORMeditorAdd()">＋ Add blank exercise</button><button class="guided-button" onclick="FORMeditorSave()">Save programme changes</button><button class="guided-button" onclick="FORMeditorReset()">Restore original plan</button></div>
     <div class="guided-note" id="programEditorStatus" aria-live="polite">Edits are staged until you press Save. Reset restores the original four-day plan but does not delete workout history.</div>
    </div>
-   <div class="card" style="max-width:620px"><label class="muted" for="profileWeight">Current body weight (kg)</label><input id="profileWeight" class="field" type="number" min="30" max="250" step=".1" style="margin:7px 0 15px"><button class="btn" onclick="saveProfile()">Save profile</button><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h3>Program notes</h3><p class="muted">Four sessions per week: Monday, Tuesday, Thursday and Saturday. If your work or recovery requires a change, move sessions while keeping rest between demanding sessions. Do not try to “make up” missed workouts by doubling sessions.</p><h3>Safety</h3><p class="muted">This is general fitness education, not medical care or a substitute for an in-person technique assessment. Start lighter than you think you need. Ask gym staff to demonstrate unfamiliar equipment. Stop if you feel sharp pain, dizziness, chest pain or unusual shortness of breath; seek appropriate medical help for concerning symptoms.</p><h3>Privacy & backup</h3><p class="muted">Logs are saved in local browser storage on this device. They are not automatically synced to your watch, gym account or cloud. Use Export my data to create a backup.</p></div>
+   <div class="card" style="max-width:620px"><label class="muted" for="profileWeight">Current body weight (kg)</label><input id="profileWeight" class="field" type="number" min="30" max="250" step=".1" style="margin:7px 0 15px"><button class="btn" onclick="saveProfile()">Save profile</button><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h3>Program notes</h3><p class="muted">Four sessions per week: Day 1, Day 2, Day 3 and Day 4. Complete them in order and keep rest between demanding sessions. Do not try to “make up” missed workouts by doubling sessions.</p><h3>Safety</h3><p class="muted">This is general fitness education, not medical care or a substitute for an in-person technique assessment. Start lighter than you think you need. Ask gym staff to demonstrate unfamiliar equipment. Stop if you feel sharp pain, dizziness, chest pain or unusual shortness of breath; seek appropriate medical help for concerning symptoms.</p><h3>Privacy & backup</h3><p class="muted">Logs are saved in local browser storage on this device. They are not automatically synced to your watch, gym account or cloud. Use Export my data to create a backup.</p></div>
   </section>
  </main>
 </div>
@@ -254,7 +254,7 @@
 </nav>
 <script>
 const program=[
- {id:'A',day:'Monday',name:'Chest & Triceps',focus:'Chest · Triceps',items:[
+ {id:'A',day:'Day 1',name:'Chest & Triceps',focus:'Chest · Triceps',items:[
  ['Incline dumbbell press','3 × 15','90 sec','Chest, front shoulders, triceps','Set the bench to a low incline. Hold dumbbells beside the upper chest with wrists stacked over elbows. Press up smoothly, then lower under control.','Avoid a very steep bench, flared elbows, bouncing or excessive lower-back arch.','Incline chest press machine'],
  ['Pec deck fly','3 × 15','60–90 sec','Chest','Adjust the seat so handles are around chest height. Keep a soft bend in the elbows and bring the arms together in a controlled arc. Slowly return until you feel a comfortable chest stretch.','Do not use momentum, shrug or force the arms too far behind the body.','Cable chest fly'],
  ['Decline dumbbell press (provisional name)','3 × 15','90 sec','Lower chest, triceps','Use a decline bench only if your gym has one and you know how to set it safely. Keep shoulders supported, lower dumbbells beside the chest and press smoothly.','Do not use an unstable bench setup or force a deep range. Confirm this exercise name before training it.','Machine chest press'],
@@ -262,7 +262,7 @@ const program=[
  ['Overhead cable triceps extension','3 × 15','60 sec','Triceps','Face away from a cable station or use a rope attachment. Keep upper arms beside your head and extend the elbows without moving the shoulders excessively. Return slowly.','Avoid arching your lower back, flaring the ribs or forcing the elbows into discomfort.','Dumbbell overhead triceps extension'],
  ['Dips','3 × 15','90 sec','Triceps, chest, front shoulders','Use assisted dip machine if needed. Support your body with shoulders down, bend elbows to a comfortable depth and press back up smoothly.','Do not drop too deep, shrug or continue through shoulder pain. Use assistance to maintain control.','Assisted dip machine']
  ]},
- {id:'B',day:'Tuesday',name:'Back & Biceps',focus:'Back · Biceps · Forearms',items:[
+ {id:'B',day:'Day 2',name:'Back & Biceps',focus:'Back · Biceps · Forearms',items:[
  ['Lat pulldown','3 × 12','90 sec','Lats, upper back, biceps','Adjust the thigh pad and use a comfortable grip. Lean back slightly and pull the bar toward the upper chest by driving elbows down. Return slowly.','Do not swing, pull behind the neck or turn the movement into a row.','Assisted pull-up'],
  ['Cable pullover','3 × 12','60–90 sec','Lats, teres major','Face a high cable with a straight bar or rope. Keep a slight bend in the elbows and pull the attachment down in an arc toward your thighs. Return with control.','Do not turn it into a triceps pushdown or excessively arch your back.','Straight-arm band pulldown'],
  ['Dumbbell shrugs','3 × 12','60 sec','Upper trapezius','Stand tall holding dumbbells at your sides. Raise shoulders straight toward ears, pause briefly, then lower slowly.','Do not roll shoulders, bounce or use heavy weights that shorten the movement.','Machine shrug'],
@@ -272,7 +272,7 @@ const program=[
  ['Preacher curl','3 × 12','60 sec','Biceps','Set upper arms against the preacher pad. Curl the weight without lifting elbows from the pad, then lower slowly while keeping control.','Do not bounce at the bottom or forcefully lock elbows straight.','Preacher curl machine'],
  ['Wrist curl (provisional forearm exercise)','3 × 12','45–60 sec','Forearm flexors','Sit with forearms supported on thighs or a bench and palms facing up. Move only the wrists to curl the weight, then lower slowly.','Use a light load and avoid moving the elbows or using momentum. Confirm if your friend intended a different forearm exercise.','Reverse wrist curl']
  ]},
- {id:'C',day:'Thursday',name:'Shoulders & Abs',focus:'Shoulders · Core',items:[
+ {id:'C',day:'Day 3',name:'Shoulders & Abs',focus:'Shoulders · Core',items:[
  ['Machine shoulder press','3 × 12','90 sec','Shoulders, triceps','Adjust the seat so handles begin around shoulder level. Brace your trunk and press overhead within a comfortable range, then lower slowly.','Do not arch your lower back or force an uncomfortable shoulder range.','Seated dumbbell shoulder press'],
  ['Dumbbell lateral raise','3 × 12','60 sec','Side delts','Use light dumbbells with a slight elbow bend. Raise arms out to the sides to around shoulder height, then lower slowly.','Do not swing, shrug or lift higher if it causes discomfort.','Cable lateral raise'],
  ['Reverse pec deck','3 × 12','60 sec','Rear delts, upper back','Face the pad and set handles around shoulder height. With soft elbows, move arms out and back; return slowly.','Do not shrug or use momentum.','Cable reverse fly'],
@@ -280,7 +280,7 @@ const program=[
  ['Plank','3 × 30 sec','45–60 sec','Abdominals, deep core','Place forearms on the floor with elbows under shoulders. Extend legs, brace your abdomen and keep a straight line from head to heels while breathing steadily.','Do not let hips sag or rise high. Stop if you cannot maintain a neutral position.','Knee plank'],
  ['Weighted crunch','3 × 12','45–60 sec','Abdominals','Lie on your back with knees bent and hold a light weight securely at your chest. Exhale and curl shoulders toward pelvis, then lower slowly.','Do not pull on your neck, jerk or turn the movement into a full sit-up.','Bodyweight crunch']
  ]},
- {id:'D',day:'Saturday',name:'Legs',focus:'Quads · Hamstrings · Calves',items:[
+ {id:'D',day:'Day 4',name:'Legs',focus:'Quads · Hamstrings · Calves',items:[
  ['Leg press','3 × 12','90–120 sec','Quads, glutes','Set the seat so your knees bend comfortably. Place feet about shoulder-width apart. Lower under control while keeping your pelvis against the pad, then press through the whole foot.','Do not lock knees, bounce at the bottom or let knees collapse inward.','Goblet squat'],
  ['Leg extension','3 × 12','60–90 sec','Quadriceps','Align your knee with the machine pivot and place the pad just above your ankle. Extend smoothly within a comfortable range, then lower slowly.','Do not kick explosively or force painful knee extension.','Leg press'],
  ['Seated leg curl','3 × 12','60–90 sec','Hamstrings','Adjust the seat and backrest so your knees line up with the machine pivot. Place the lower-leg pad just above your heels and secure the thigh pad. Curl both legs down and back smoothly, pause briefly, then return slowly. Use a controlled range.','Keep your hips and back against the support. Do not jerk, bounce or use momentum. Start with a manageable load. If the machine allows, single-leg curls can be used later to address a strength imbalance.','Single-leg seated leg curl'],
@@ -705,7 +705,7 @@ function setupVideoCycles(root){
  const slug=v=>String(v||'exercise').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,48)||'exercise';
  const clonePlan=()=>program.map(p=>({...p,items:p.items.map(e=>[...e])}));
  const originalPlan=clonePlan();
- const FRIEND_PLAN_REVISION='friend-plan-2026-12-12';
+ const FRIEND_PLAN_REVISION='friend-plan-2026-12-12-day-labels';
  if(data.programRevision!==FRIEND_PLAN_REVISION){
   data.programVersion='2.0';
   data.programRevision=FRIEND_PLAN_REVISION;
